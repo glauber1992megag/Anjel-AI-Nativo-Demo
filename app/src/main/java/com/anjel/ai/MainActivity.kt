@@ -173,22 +173,24 @@ class MainActivity : AppCompatActivity() {
         else -> action.message
     }
 
-    private fun parseProposal(answer: String): ProposedAction? = try {
-        val jsonText = Regex("```json\\s*([\\s\\S]*?)```").find(answer)?.groupValues?.get(1)
-            ?: Regex("\\{\\s*\"action\"[\\s\\S]*?\\}").find(answer)?.value
-            ?: return null
-        val json = JSONObject(jsonText)
-        val action = json.optString("action")
-        if (action !in setOf("open_app", "tap_text", "go_back", "scroll", "ask_user")) return null
-        ProposedAction(
-            action = action,
-            packageName = json.optString("package"),
-            text = json.optString("text"),
-            forward = json.optBoolean("forward", true),
-            message = json.optString("message").ifBlank { json.optString("label") }
-        )
-    } catch (_: Exception) {
-        null
+    private fun parseProposal(answer: String): ProposedAction? {
+        return try {
+            val jsonText = Regex("```json\\s*([\\s\\S]*?)```").find(answer)?.groupValues?.get(1)
+                ?: Regex("\\{\\s*\"action\"[\\s\\S]*?\\}").find(answer)?.value
+                ?: return null
+            val json = JSONObject(jsonText)
+            val action = json.optString("action")
+            if (action !in setOf("open_app", "tap_text", "go_back", "scroll", "ask_user")) return null
+            ProposedAction(
+                action = action,
+                packageName = json.optString("package"),
+                text = json.optString("text"),
+                forward = json.optBoolean("forward", true),
+                message = json.optString("message").ifBlank { json.optString("label") }
+            )
+        } catch (_: Exception) {
+            null
+        }
     }
 
     private fun executePendingAction() {
