@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Anjel AI</string>
+    <string name="accessibility_service_description">Anjel AI lê a tela e toca em botões só depois que você confirma a ação no chat. Não envia mensagens sozinho e não lê telas de banco.</string>
+</resources>
